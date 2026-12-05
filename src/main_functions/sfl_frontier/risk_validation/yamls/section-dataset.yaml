@@ -1,0 +1,43 @@
+# Dataset roots are relative to this experiment's folder or absolute; adjust them to the machine.
+datasets:
+  office:
+    name: office_caltech10
+    root: "../../../.dataset"
+    split: cell            # per (domain, class) 60/20/20, identical to test/sfl/rate_entry
+    split_seed: 0
+    clients: single        # the pilot is single-client split learning
+    size: 224
+    resize: 256
+
+  imagenette:              # overlaps ImageNet pretraining: control only (pretraining overlap)
+    name: imagenette_v2
+    root: "../../../.dataset"
+    split: official        # official val is the test set; validation carved from official train
+    split_seed: 0
+    val_fraction: 0.2
+    limit: 150             # per split and class: about Office-Caltech10's size
+    clients: single
+
+  domainnet:               # main dataset of the partition experiments; check the class names in A0
+    name: domainnet10
+    root: "../../../.dataset/domainnet"
+    domains: [real]
+    classes: [airplane, bicycle, bird, bus, car, cat, dog, horse, sailboat, truck]
+    split: cell
+    split_seed: 0
+    limit: 300             # per (domain, class) cell before the 60/20/20 split
+    clients: single
+
+  office_home:             # natural domain shift, 65 classes; images in <domain>/<class>/<image>
+    name: office_home
+    root: "../../../.dataset/office_home"
+    split: cell
+    split_seed: 0
+    limit: 12              # per (domain, class) cell: about 3,100 images
+    clients: single
+
+datasets_smoke:
+  office: {limit: 3, size: 64, resize: 72}
+  imagenette: {limit: 3, size: 64, resize: 72}
+  domainnet: {limit: 3, size: 64, resize: 72}
+  office_home: {limit: 3, size: 64, resize: 72}

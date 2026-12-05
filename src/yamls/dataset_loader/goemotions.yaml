@@ -1,0 +1,12 @@
+data_loader:
+  name: goemotions
+  root: ".dataset/goemotions"
+  split: ""
+  test_split: dev
+  batch_size: 64
+  max_len: 128
+  shuffle: true
+  num_workers: 0
+  is_train: true
+  is_download: false
+  task_type: nlp

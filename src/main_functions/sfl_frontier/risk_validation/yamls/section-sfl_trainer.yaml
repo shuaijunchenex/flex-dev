@@ -1,0 +1,29 @@
+# Defaults of SflTrainerArgs; JobRunner sets trainer_type, seed, device, optimizer.lr, head and sample_weighting.
+sfl_trainer:
+  epochs: 30
+  batch_size: 64
+  eval_batch_size: 256
+  eval_every: 1
+  optimizer: {type: adamw, weight_decay: 1.0e-4}
+  record_per_sample: true
+  client_order: seeded
+  label_bytes: 1
+  sync_bytes_per_value: 2
+  amp: true
+
+# Per family: F frozen features, R compressed raw images, REF uncompressed raw images (reference), T trainable front
+sfl_trainer_families:
+  F: {augment: false, epochs: 60}
+  R: {augment: true, epochs: 60}
+  REF: {augment: true, epochs: 60}
+  T: {augment: true, epochs: 30}
+
+sfl_trainer_smoke:
+  batch_size: 8
+  eval_batch_size: 32
+
+sfl_trainer_families_smoke:
+  F: {epochs: 2}
+  R: {epochs: 2}
+  REF: {epochs: 2}
+  T: {epochs: 2}

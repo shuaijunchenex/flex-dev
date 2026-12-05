@@ -1,0 +1,9 @@
+nn_model:
+  name: sfl_mobilenetv2
+  pretrained: true
+  weights: IMAGENET1K_V2
+  dropout: 0.2
+  t_cut_entry: E3           # cut of the trainable-front family T (features[0..13], 96 x 14 x 14)
+
+nn_model_smoke:
+  pretrained: false         # no download in a smoke run

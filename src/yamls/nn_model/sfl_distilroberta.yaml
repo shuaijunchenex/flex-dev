@@ -1,0 +1,7 @@
+nn_model:
+  name: sfl_distilroberta
+  pretrained_model: distilroberta-base
+  num_classes: 5
+  init_seed: 42
+  split_cut: layer3
+  share_model: false

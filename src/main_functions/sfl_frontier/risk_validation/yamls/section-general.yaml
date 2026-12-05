@@ -1,0 +1,9 @@
+general:
+  study: risk_validation_20261201
+  output_root: "H:/chatgpt_output/sfl_risk_validation_20261201"   # results, logs and run records
+  cache_root: "H:/chatgpt_output/sfl_risk_validation_cache"       # camera images and frozen features, shared by studies
+  experiments: [estimator_recovery, real_data_check, frontier_pilot, theory_match]   # add pretraining_overlap when DomainNet and Imagenette are available
+  device: ""                                                       # empty: the accelerator found by ModelUtils
+  pretrained: true                                                 # ImageNet MobileNetV2 (IMAGENET1K_V2)
+  smoke: false
+  replay: ""                                                       # path to a run's resolved.yaml to rerun only that run

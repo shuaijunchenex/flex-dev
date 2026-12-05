@@ -1,0 +1,19 @@
+#-----------------------------
+# Llama-3.1-8B with LoRA for sequence classification (LoRA-FL only)
+# bf16 weights take ~16 GB; keep max_len <= 256 and batch <= 8 on a 32 GB GPU.
+#-----------------------------
+nn_model:
+  name: llama3_1_8b_lora
+  pretrained_model: meta-llama/Llama-3.1-8B
+  num_classes: 2
+  pad_id: 128001
+  torch_dtype: bfloat16
+  gradient_checkpointing: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  merge_weights: false
+  freeze_base_model: true
+  train_classifier: true
+  share_model: false
