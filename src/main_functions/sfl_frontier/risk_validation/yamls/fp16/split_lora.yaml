@@ -1,0 +1,8 @@
+job:
+  dataset: office_home_mc
+  family: split_lora
+  op: E2-fp16-r8
+  compression: {cut: E2, rank: 8, method: none, value_dtype: fp16}
+  condition: clean
+  seed: 1
+  lr: 0.001

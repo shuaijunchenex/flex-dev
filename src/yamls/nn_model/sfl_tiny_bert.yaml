@@ -1,0 +1,7 @@
+nn_model:
+  name: sfl_tiny_bert
+  pretrained_model: prajjwal1/bert-tiny
+  num_classes: 5
+  init_seed: 42
+  split_cut: layer1
+  share_model: false

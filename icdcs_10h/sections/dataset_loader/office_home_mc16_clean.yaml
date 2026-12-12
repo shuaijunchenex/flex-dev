@@ -1,0 +1,20 @@
+data_loader:
+  name: camera_images
+  task_type: cv
+  catalog: office_home
+  root: .dataset/office_home
+  split: cell
+  split_seed: 0
+  limit: 12
+  clients: per_domain
+  size: 224
+  resize: 256
+  clients_per_domain: 4
+  condition: clean
+  cache_dir: ../chatgpt_output/icdcs_oh_10h_20261213/cache/camera_224
+  augment: true
+  batch_size: 64
+  test_batch_size: 256
+  shuffle: true
+  num_workers: 0
+  generator_seed: 0

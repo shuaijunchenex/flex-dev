@@ -1,0 +1,3 @@
+loss_func:
+  type: BCEWithLogitsLoss
+  reduction: mean

@@ -1,0 +1,17 @@
+#-----------------------------
+# MNIST-family MLP 784-256-256-10 with LoRA on the hidden layers (rank capped at min(in, out))
+#-----------------------------
+nn_model:
+  name: mnist_lora_mlp
+  in_channels: 1
+  input_size: 28
+  hidden_dims: [256, 256]
+  num_classes: 10
+  lora_r: 32                  # client rank = round(32 * rank_ratio)
+  lora_alpha: 64
+  lora_head: false            # dense, trainable head
+  train_bias: false
+  # checkpoint_path: <state_dict saved from mnist_mlp>   # pretrained base
+  init_seed: 42
+  rank_ratio: 1
+  share_model: false

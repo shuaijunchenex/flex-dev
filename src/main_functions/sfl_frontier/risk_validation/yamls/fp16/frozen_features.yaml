@@ -1,0 +1,7 @@
+job:
+  dataset: office_home_mc
+  family: frozen_features
+  op: E2-fp16
+  condition: clean
+  seed: 1
+  lr: 0.001

@@ -1,0 +1,37 @@
+# Subsample of mnli_noniid_dirichlet_0_4_0_seed1.yaml for the error matrix.
+# Full partition: total_samples=392702; this file keeps 20005 samples
+# (0.0509 of every client/class cell, minimum 1) so a 100-round run stays tractable.
+data_distribution:
+  use: mnli_dirichlet_0_4_0_seed1_sub20k
+  custom_define:
+    mnli_dirichlet_0_4_0_seed1_sub20k:
+    - - 14
+      - 540
+      - 39
+    - - 971
+      - 1941
+      - 1797
+    - - 338
+      - 1
+      - 903
+    - - 4
+      - 229
+      - 3
+    - - 952
+      - 48
+      - 290
+    - - 253
+      - 171
+      - 50
+    - - 49
+      - 62
+      - 40
+    - - 1726
+      - 1284
+      - 3501
+    - - 1
+      - 24
+      - 27
+    - - 2361
+      - 2369
+      - 17

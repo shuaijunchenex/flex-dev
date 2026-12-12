@@ -1,0 +1,11 @@
+#-----------------------------
+# MNIST-family MLP 784-256-256-10, all parameters trainable (FL baseline / base pretraining)
+#-----------------------------
+nn_model:
+  name: mnist_mlp
+  in_channels: 1
+  input_size: 28
+  hidden_dims: [256, 256]
+  num_classes: 10
+  init_seed: 42
+  share_model: false

@@ -1,0 +1,8 @@
+# FFA-LoRA (Sun et al., ICLR 2024): FedAvg local training with every lora_A frozen at the shared value;
+# only B and the other trainable parameters (e.g. the classifier) train. Pair with server_strategy/ffa_lora.yaml
+# and aggregation/aggregation_ffalora.yaml; a metered runner should list lora_A in fixed_keys.
+strategy:
+  role: "client"
+  strategy_name: "ffa_lora"
+  preserve_optimizer_state: false   # as fedavg: a fresh optimizer every round
+  offload_weights_to_cpu: true

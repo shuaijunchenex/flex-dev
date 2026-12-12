@@ -1,0 +1,5 @@
+# FFA-LoRA server: FedAvg server that requires the ffalora aggregation (aggregation/aggregation_ffalora.yaml),
+# which keeps the shared lora_A and averages lora_B and the other entries.
+strategy:
+  role: "server"
+  strategy_name: "ffa_lora"

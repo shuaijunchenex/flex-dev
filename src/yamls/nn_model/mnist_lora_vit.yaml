@@ -1,0 +1,20 @@
+#-----------------------------
+# MNIST-family ViT: 4x4 patches (49 tokens), width 192, 6 blocks, 3 heads (~2.7M params)
+#-----------------------------
+nn_model:
+  name: mnist_lora_vit
+  in_channels: 1
+  input_size: 28
+  patch_size: 4
+  embed_dim: 192
+  depth: 6
+  num_heads: 3
+  mlp_ratio: 4.0
+  num_classes: 10
+  lora_r: 16
+  lora_alpha: 32
+  lora_target_modules: [qkv, proj]
+  # checkpoint_path: <state_dict saved from mnist_vit>   # pretrained base
+  init_seed: 42
+  rank_ratio: 1
+  share_model: false

@@ -1,0 +1,5 @@
+strategy:
+  role: runner
+  strategy_name: fedavg_metered
+  wire_dtype: fp16
+  bytes_per_value: actual

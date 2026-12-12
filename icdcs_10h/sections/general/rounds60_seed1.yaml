@@ -1,0 +1,10 @@
+general:
+  device: cuda:0
+  training_rounds: 60
+  seed: 1
+  train_optimization:
+    cudnn_benchmark: false
+    pin_memory: false
+    fused_optimizer: false
+    torch_compile: false
+    non_blocking_transfer: false

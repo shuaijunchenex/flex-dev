@@ -1,0 +1,3 @@
+model_evaluator:
+  record_samples: true
+  amp_dtype: fp16

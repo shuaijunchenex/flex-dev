@@ -1,0 +1,3 @@
+cut_compression:
+  method: none
+  value_dtype: fp16

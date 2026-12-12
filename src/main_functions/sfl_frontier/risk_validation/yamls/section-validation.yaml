@@ -1,0 +1,139 @@
+# Pass rules are fixed before running (risk_validation_plan.md §1, experiment_design.md §2.5).
+validation:
+  # Learning rates of the estimators when the frontier pilot has not chosen any (it selects its own; the
+  # real-data check and theory match reuse them)
+  lr:
+    frozen_features: {E5: 1.0e-2, default: 1.0e-3}
+    raw_images: 3.0e-4
+    reference_images: 3.0e-4
+    trainable_front: 3.0e-4
+
+  # Every estimator of the real-data check, theory match and pretraining overlap (risk_validation_plan.md, paper_experiment_record.md §3.1-3.3, §3.6):
+  # an ensemble of independent seeds (disjoint from the deployed seeds), temperature-calibrated and trained
+  # without augmentation; an augmented group estimator per representation measures augmentation's gain.
+  estimators:
+    seeds: [101, 102, 103]
+    trainer: {calibrate: true, augment: false}
+    family_trainer:                # raw images and the reference estimate with augmentation, like their deployed
+      frozen_features: {epochs: 120}             # models; every estimator trains twice the deployed epochs so it converges
+      raw_images: {augment: true, epochs: 120}
+      reference_images: {augment: true, epochs: 120}
+    augmented_views: 4             # F's augmented estimator uploads the image + this many - 1 augmented views
+    converged_fraction: 0.8        # a run converged if its chosen epoch is at most this fraction of its epochs
+
+  estimator_recovery:
+    abs_tol: 0.02
+    rel_tol: 0.10
+    small_n: 200
+    small_n_abs_tol: 0.05
+    criterion_terms: [capacity, mismatch, conflict, information]   # irreducible is reported only
+    differences:                   # what the paper compares across representations and scenarios
+      - {a: rank4, b: rank16, term: information}
+      - {a: rank16, b: lossless, term: information}
+      - {a: concept, b: lossless, term: conflict}
+      - {a: label_skew, b: lossless, term: mismatch}
+
+  real_data_check:
+    datasets: [office]
+    conditions: [clean, "noise:5"]
+    representations: ["frozen_features:E5-b8", "frozen_features:E3-b8", "raw_images:jpeg-r96-q30", "raw_images:jpeg-r224-q90"]
+    target: source
+    check_capacity: true
+    capacity: {head_hidden: 1280, seeds: [201, 202, 203]}
+    stability_tol: 0.02
+
+  frontier_pilot:
+    dataset: office
+    target: source
+    conditions: [clean, "noise:5", "lowlight:5", "blur:5"]
+    strong: ["noise:5", "lowlight:5", "blur:5"]
+    seeds: [1, 2, 3]
+    lr_seed: 1
+    lr_grid:
+      frozen_features: [1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3]
+      frozen_features_E5: [1.0e-3, 3.0e-3, 1.0e-2]
+      raw_images: [1.0e-4, 3.0e-4, 1.0e-3]
+      trainable_front: [1.0e-4, 3.0e-4, 1.0e-3]
+    frozen_features_ops: [E2-b8, E2-b4, E3-b8, E3-b4, E4-b8, E4-b4, E5-b8, E5-b4,
+            E2-b8-m4, E3-b8-m4, E5-b8-m2, E5-b8-m4]    # -mK: the image's features + K-1 augmented views per sample
+    raw_images_lr_op: jpeg-r96-q30
+    raw_images_ops: [jpeg-r48-q30, jpeg-r48-q90, jpeg-r64-q30, jpeg-r64-q90, jpeg-r96-q30, jpeg-r96-q90, jpeg-r128-q30, jpeg-r128-q90,
+            jpeg-r224-q30, jpeg-r224-q90, webp-r48-q30, webp-r48-q90, webp-r64-q30, webp-r64-q90, webp-r96-q30, webp-r96-q90,
+            webp-r128-q30, webp-r128-q90, webp-r224-q30, webp-r224-q90]
+    raw_images_unaugmented_ops: [jpeg-r48-q90, jpeg-r96-q30, jpeg-r224-q90, webp-r128-q90]
+    trainable_front_unaugmented: true
+    trainable_front_variants:
+      - {name: none, method: none, value_dtype: bf16}
+      - {name: quant-b8, method: quant, bits: 8}
+      - {name: quant-b4, method: quant, bits: 4}
+      - {name: topk-10, method: rand_topk, ratio: 0.1, value_bits: 8, explore: 0.1}
+      - {name: topk-1, method: rand_topk, ratio: 0.01, value_bits: 8, explore: 0.1}
+      - {name: ch-25, method: channel, ratio: 0.25, value_bits: 8, calibration_every: 5, calibration_fraction: 0.05}
+      - {name: ch-6, method: channel, ratio: 0.0625, value_bits: 8, calibration_every: 5, calibration_fraction: 0.05}
+    budgets_kb_per_sample: [0.125, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+    kc1_max_kb_per_sample: 1
+    threshold: 0.02
+    h4_threshold: 0.05
+    delta: 0.01
+    alpha: 0.05
+    bootstrap: 1000
+
+  theory_match:
+    dataset: office
+    conditions: [clean, "noise:1", "noise:3", "noise:5", "lowlight:5", "blur:5"]
+    frozen_features_only_conditions: ["noise:1", "noise:3"]    # severity ladder of P3: F only
+    monotone: [clean, "noise:1", "noise:3", "noise:5"]
+    representatives: ["frozen_features:E5-b8", "frozen_features:E3-b8", "raw_images:jpeg-r96-q30", "raw_images:jpeg-r224-q90"]   # frozen features and raw images only, see TheoryMatch
+    seeds: [1, 2, 3]                   # the deployed (frontier pilot) seeds
+    p3_min_spearman: 0.8
+    p3_ops: []                         # frozen-feature ops judged by P3; empty: the deepest cut among representatives
+    p4_max_information: 0.05
+    attribution_min_gap: 0.05
+    attribution_min_share: 0.7
+    attribution_min_fraction: 0.8
+    rule_min_fraction: 0.8
+
+  pretraining_overlap:
+    datasets: [imagenette, domainnet]
+    conditions: [clean]
+    representations: ["frozen_features:E5-b8"]
+    target: source
+    check_capacity: false
+
+validation_smoke:
+  estimators:
+    seeds: [101, 102]
+    augmented_views: 2
+    family_trainer:
+      frozen_features: {epochs: 4}
+      raw_images: {augment: true, epochs: 4}
+      reference_images: {augment: true, epochs: 4}
+  real_data_check:
+    representations: ["frozen_features:E5-b8", "raw_images:jpeg-r48-q30"]
+    capacity: {head_hidden: 32, seeds: [201]}
+  frontier_pilot:
+    conditions: [clean, "noise:5"]
+    strong: ["noise:5"]
+    seeds: [1, 2]
+    lr_grid: {frozen_features: [1.0e-3], frozen_features_E5: [1.0e-2], raw_images: [1.0e-3], trainable_front: [1.0e-3], split_lora: [1.0e-3], local_loss: [1.0e-3]}
+    frozen_features_ops: [E3-b4, E5-b8, E5-b8-m2]
+    federated_ops: []                         # federated results come from the separate baseline (src/test/sfl/fl_baseline)
+    raw_images_lr_op: jpeg-r48-q30
+    raw_images_ops: [jpeg-r48-q30, webp-r64-q90]
+    raw_images_unaugmented_ops: [jpeg-r48-q30]
+    trainable_front_variants:
+      - {name: none, method: none, value_dtype: bf16}
+      - {name: topk-10, method: rand_topk, ratio: 0.1, value_bits: 8, explore: 0.1}
+      - {name: ch-25, method: channel, ratio: 0.25, value_bits: 8, calibration_every: 5, calibration_fraction: 0.5}
+      - {name: E1-quant-b4, cut: E1, method: quant, bits: 4}     # a variant with its own cut
+    split_lora_variants:                       # kept only for stages that list SplitLoRA variants
+      - {name: E2-quant-b4, cut: E2, rank: 8, method: quant, bits: 4}
+    local_loss_variants:               # kept only for stages that list local-loss variants
+      - {name: E2-quant-b4, cut: E2, method: quant, bits: 4}
+    bootstrap: 50
+  theory_match:
+    conditions: [clean, "noise:3", "noise:5"]
+    frozen_features_only_conditions: ["noise:3"]
+    monotone: [clean, "noise:3", "noise:5"]
+    representatives: ["frozen_features:E5-b8", "raw_images:jpeg-r48-q30"]
+    seeds: [1]
