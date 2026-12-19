@@ -1,0 +1,4 @@
+trainer:
+  trainer_type: standard
+  use_amp: true
+  amp_dtype: fp16

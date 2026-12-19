@@ -1,0 +1,4 @@
+aggregation:
+  method: fedavg
+  device: cpu
+  is_wbab: false

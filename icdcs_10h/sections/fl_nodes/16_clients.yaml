@@ -1,0 +1,7 @@
+client_nodes:
+  domains:
+    number: 16
+    id_prefix: client
+    link_to: server
+server_node:
+  id: server

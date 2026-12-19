@@ -1,0 +1,5 @@
+strategy:
+  role: client
+  strategy_name: fedavg
+  preserve_optimizer_state: false
+  offload_weights_to_cpu: true

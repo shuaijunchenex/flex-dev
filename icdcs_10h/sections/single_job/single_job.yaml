@@ -1,0 +1,8 @@
+general:
+  study: single_job
+  experiments:
+  - single_job
+  output_root: ../../../../../chatgpt_output/icdcs_oh_10h_20261213
+  cache_root: ../../../../../chatgpt_output/icdcs_oh_10h_20261213/cache/legacy_224
+  device: cuda:0
+  smoke: false

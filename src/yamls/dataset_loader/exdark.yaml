@@ -1,0 +1,12 @@
+data_loader:
+  name: exdark
+  root: ".dataset/exdark"
+  annotation_file: Groundtruth/imageclasslist.txt
+  split: ""
+  test_split: val
+  image_size: 224
+  batch_size: 64
+  shuffle: true
+  num_workers: 0
+  is_download: false
+  task_type: cv

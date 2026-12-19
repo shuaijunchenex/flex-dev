@@ -1,0 +1,16 @@
+sfl_trainer:
+  amp: true
+  amp_dtype: fp16
+  wire_dtype: fp16
+  optimizer:
+    type: adamw
+    weight_decay: 0.0001
+  epochs: 60
+  batch_size: 64
+  eval_batch_size: 256
+  client_order: fixed
+  augment: true
+  label_bytes: 1
+sfl_trainer_families:
+  frozen_features:
+    augment: false

@@ -1,0 +1,15 @@
+#-----------------------------
+# MNIST-family ViT, all parameters trainable (FL baseline / base pretraining)
+#-----------------------------
+nn_model:
+  name: mnist_vit
+  in_channels: 1
+  input_size: 28
+  patch_size: 4
+  embed_dim: 192
+  depth: 6
+  num_heads: 3
+  mlp_ratio: 4.0
+  num_classes: 10
+  init_seed: 42
+  share_model: false

@@ -1,0 +1,10 @@
+strategy:
+  role: runner
+  strategy_name: sfl_vision
+  rear_mode: author_average
+  front_sync: fedavg
+  participant_order: fixed
+  use_amp: true
+  amp_dtype: fp16
+  wire_dtype: fp16
+  bytes_per_value: actual

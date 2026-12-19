@@ -1,0 +1,19 @@
+#-----------------------------
+#define globle NN Model and paras
+#-----------------------------
+# Same as nn_model_mnist_mlp_lora.yaml, but the LoRA rank is capped at
+# min(in_features, out_features) per layer. Without the cap the 200 -> 10 output layer
+# carried ranks 22-100 for rank_ratio 0.215-1.0, i.e. an overcomplete factorization whose
+# effective rank can never exceed 10, so the rank heterogeneity collapsed on that layer.
+nn_model:
+  name: simple_lora_mlp
+  input_dim: 0
+  hidden_dim: 0
+  output_dim: 0
+  softmax_dim : 1
+  lora_mode: standard
+  rank_ratio: 1
+  cap_lora_rank_to_matrix_dim: true
+
+  # Share model bentween nodes
+  share_model: False

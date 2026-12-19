@@ -1,0 +1,88 @@
+# 046_vision_v2_e2_k128_clean | Office-Home 65 | lr 0.001 | 60 rounds or epochs | seed 1 | FP16
+yaml_folder_role_path: ../sections/role/
+yaml_folder_role_files:
+- client.yaml: role_client
+- server.yaml: role_server
+yaml_folder_general_path: ../sections/general/
+yaml_folder_general_files:
+- rounds60_seed1.yaml: general
+yaml_folder_training_logger_path: ../sections/training_logger/
+yaml_folder_training_logger_files:
+- vision_fp16.yaml: logger
+yaml_folder_fl_nodes_path: ../sections/fl_nodes/
+yaml_folder_fl_nodes_files:
+- 128_clients.yaml: nodes
+yaml_folder_dataset_loader_path: ../sections/dataset_loader/
+yaml_folder_dataset_loader_files:
+- office_home_mc128_clean.yaml: dataset
+yaml_folder_nn_model_path: ../sections/nn_model/
+yaml_folder_nn_model_files:
+- office_home_mc_e2_seed1_front.yaml: model_client
+- office_home_mc_e2_seed1_full.yaml: model_server
+yaml_folder_optimizer_path: ../sections/optimizer/
+yaml_folder_optimizer_files:
+- adamw_lr0.001.yaml: optimizer
+yaml_folder_loss_func_path: ../sections/loss_func/
+yaml_folder_loss_func_files:
+- cross_entropy.yaml: loss
+yaml_folder_training_path: ../sections/training/
+yaml_folder_training_files:
+- epoch1.yaml: training
+yaml_folder_trainer_path: ../sections/trainer/
+yaml_folder_trainer_files:
+- sl_client_trainer.yaml: trainer_client
+- sl_server_trainer.yaml: trainer_server
+yaml_folder_client_selection_path: ../sections/client_selection/
+yaml_folder_client_selection_files:
+- all_128_clients.yaml: client_selection
+yaml_folder_client_strategy_path: ../sections/client_strategy/
+yaml_folder_client_strategy_files:
+- sfl_vision.yaml: client_strategy
+yaml_folder_server_strategy_path: ../sections/server_strategy/
+yaml_folder_server_strategy_files:
+- sfl_vision.yaml: server_strategy
+yaml_folder_runner_strategy_path: ../sections/runner_strategy/
+yaml_folder_runner_strategy_files:
+- v2_fp16.yaml: runner_strategy
+yaml_folder_aggregation_path: ../sections/aggregation/
+yaml_folder_aggregation_files:
+- aggregation_fedavg.yaml: aggregation
+yaml_folder_cut_compression_path: ../sections/cut_compression/
+yaml_folder_cut_compression_files:
+- dense_fp16.yaml: cut_compression
+yaml_folder_model_evaluator_path: ../sections/model_evaluator/
+yaml_folder_model_evaluator_files:
+- record_samples_fp16.yaml: evaluator
+yaml_combination:
+  runner:
+  - general
+  - logger
+  - nodes
+  - runner_strategy
+  client_yaml:
+  - role_client
+  - general
+  - dataset
+  - model_client
+  - loss
+  - optimizer
+  - training
+  - client_strategy
+  - trainer_client
+  - cut_compression
+  edge_yaml: []
+  server_yaml:
+  - role_server
+  - general
+  - logger
+  - dataset
+  - model_server
+  - loss
+  - optimizer
+  - training
+  - trainer_server
+  - client_selection
+  - server_strategy
+  - aggregation
+  - cut_compression
+  - evaluator

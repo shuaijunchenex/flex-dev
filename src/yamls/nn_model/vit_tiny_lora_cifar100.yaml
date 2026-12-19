@@ -1,0 +1,17 @@
+#-----------------------------
+# ImageNet-21k pretrained ViT-Ti/16 (5.7M) with LoRA on query/value, CIFAR-100
+#-----------------------------
+nn_model:
+  name: vit_tiny_lora
+  pretrained_model: WinKawaks/vit-tiny-patch16-224   # timm ViT-Ti/16 AugReg (IN-21k)
+  num_classes: 100
+  image_size: 112
+  input_mean: [0.5071, 0.4867, 0.4408]   # CIFAR-100 loader normalization
+  input_std: [0.2675, 0.2565, 0.2761]
+  lora_r: 8
+  lora_alpha: 16
+  lora_target_modules: [query, value]
+  train_classifier: true
+  init_seed: 42
+  rank_ratio: 1
+  share_model: false

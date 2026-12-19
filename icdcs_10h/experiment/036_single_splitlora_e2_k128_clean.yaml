@@ -1,0 +1,19 @@
+# 036_single_splitlora_e2_k128_clean | Office-Home 65 | lr 0.001 | 60 rounds or epochs | seed 1 | FP16
+yaml_folder_general_path: ../sections/single_job/
+yaml_folder_general_files:
+- single_job.yaml: general
+yaml_folder_dataset_path: ../sections/single_job/
+yaml_folder_dataset_files:
+- office_home_mc128.yaml: dataset
+yaml_folder_trainer_path: ../sections/single_job/
+yaml_folder_trainer_files:
+- trainer.yaml: trainer
+yaml_folder_job_path: ../sections/single_job/
+yaml_folder_job_files:
+- splitlora_k128_clean.yaml: job
+yaml_combination:
+  single_job:
+  - general
+  - dataset
+  - trainer
+  - job
