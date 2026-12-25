@@ -1,0 +1,36 @@
+decomposition:
+  bootstrap: 1000
+  ci: 0.95
+
+  # Estimator recovery: tasks with known terms (SyntheticDecompositionTask arguments)
+  synthetic:
+    mc_samples: 200000
+    test_samples: 20000
+    n_per_group: [200, 400, 2000]     # 400 is about Office-Caltech's per-domain training size
+    ensemble: 3                       # every estimator is an ensemble of this many seeds, as on real data
+    deployed_fitter: {hidden: 16, depth: 1}   # weaker deployed model: its capacity term has an exact truth
+    seeds: [0, 1, 2, 3, 4]
+    scenarios:
+      - {name: lossless, groups: 4, classes: 10, dim: 64, rank: 64, noise: 0.0, prior_alpha: null, target_prior: source, seed: 0}
+      - {name: rank16, groups: 4, classes: 10, dim: 64, rank: 16, noise: 0.5, prior_alpha: null, target_prior: source, seed: 0}
+      - {name: rank4, groups: 4, classes: 10, dim: 64, rank: 4, noise: 0.5, prior_alpha: null, target_prior: source, seed: 0}
+      - {name: label_skew, groups: 4, classes: 10, dim: 64, rank: 64, noise: 0.0, prior_alpha: 0.5, target_prior: balanced_pooled, seed: 0}
+      - {name: concept, groups: 4, classes: 10, dim: 64, rank: 64, noise: 0.0, prior_alpha: null, target_prior: source, swap_groups: [1], swap_pairs: [[0, 1], [2, 3]], seed: 0}
+      - {name: combined, groups: 4, classes: 10, dim: 64, rank: 16, noise: 0.5, prior_alpha: 0.5, target_prior: balanced_pooled, swap_groups: [1], swap_pairs: [[0, 1]], seed: 0}
+
+  # MLP estimator family on vector data
+  fitter: {hidden: 128, depth: 2, epochs: 300, lr: 3.0e-3, weight_decay: 1.0e-4, batch_size: 512, val_fraction: 0.2, patience: 30, calibrate: true}
+
+decomposition_smoke:
+  bootstrap: 50
+  synthetic:
+    mc_samples: 20000
+    test_samples: 4000
+    n_per_group: [200]
+    seeds: [0]
+    ensemble: 2
+    scenarios:
+      - {name: rank4, groups: 2, classes: 4, dim: 8, rank: 4, noise: 0.5, prior_alpha: null, target_prior: source, seed: 0}
+      - {name: combined, groups: 2, classes: 4, dim: 8, rank: 4, noise: 0.5, prior_alpha: 0.5, target_prior: balanced_pooled, swap_groups: [1], swap_pairs: [[0, 1]], seed: 0}
+  fitter: {epochs: 60, patience: 10}
+

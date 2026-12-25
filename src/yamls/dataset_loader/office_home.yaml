@@ -1,0 +1,14 @@
+data_loader:
+  name: office_home
+  root: ".dataset/office_home"
+  split: ""
+  test_split: val
+  split_seed: 0
+  train_fraction: 0.6
+  val_fraction: 0.2
+  image_size: 224
+  batch_size: 64
+  shuffle: true
+  num_workers: 0
+  is_download: false
+  task_type: cv

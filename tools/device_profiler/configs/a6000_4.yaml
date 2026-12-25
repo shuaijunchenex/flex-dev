@@ -1,0 +1,11 @@
+# Monitor all allocated boards. Only for --command with an actual multi-GPU workload.
+label: a6000-4
+sensor:
+  name: nvml
+  devices: [0, 1, 2, 3]
+interval_s: 0.1
+max_gap_s: 0.5
+idle_s: 60
+max_drift_fraction: 0.10
+warmups: 0
+repeats: 1

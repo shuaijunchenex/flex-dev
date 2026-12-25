@@ -1,0 +1,14 @@
+yaml_folder_general_path: ../../yamls/fp16/
+yaml_folder_general_files:
+  - general.yaml: general
+yaml_folder_dataset_path: ../../yamls/fp16/
+yaml_folder_dataset_files:
+  - office_home_mc.yaml: office_home_mc
+yaml_folder_trainer_path: ../../yamls/fp16/
+yaml_folder_trainer_files:
+  - trainer.yaml: trainer
+yaml_folder_job_path: ../../yamls/fp16/
+yaml_folder_job_files:
+  - local_loss.yaml: job
+yaml_combination:
+  single_job: [general, office_home_mc, trainer, job]

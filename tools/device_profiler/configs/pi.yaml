@@ -1,0 +1,8 @@
+# No meter. For a connected powerN_input change to:
+# sensor: {name: sysfs, path: /sys/class/hwmon/hwmon0/power1_input, scale: 0.000001}
+# Set idle_s: 60 to measure idle power before and after.
+label: raspberry-pi
+sensor: {name: none}
+device: cpu
+interval_s: 0.2
+idle_s: 0

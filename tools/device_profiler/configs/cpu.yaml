@@ -1,0 +1,8 @@
+# One quick FLEX check on the local synthetic dataset. No power meter required.
+label: cpu-smoke
+device: cpu
+sensor: {name: none}
+interval_s: 0.1
+idle_s: 0
+experiments:
+  - ../../../src/test/sfl/vision/fp16/experiment/smoke/v1.yaml

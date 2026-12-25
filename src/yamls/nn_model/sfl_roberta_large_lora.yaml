@@ -1,0 +1,9 @@
+nn_model:
+  name: sfl_roberta_large_lora
+  pretrained_model: roberta-large
+  num_classes: 2
+  init_seed: 42
+  split_cut: layer2
+  share_model: false
+  lora_r: 8
+  lora_alpha: 16

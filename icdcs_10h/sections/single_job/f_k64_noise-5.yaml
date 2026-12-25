@@ -1,0 +1,7 @@
+job:
+  dataset: office_home_mc64
+  family: frozen_features
+  op: E2-fp16
+  condition: noise:5
+  seed: 1
+  lr: 0.001

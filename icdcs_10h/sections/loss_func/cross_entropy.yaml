@@ -1,0 +1,4 @@
+loss_func:
+  type: CrossEntropyLoss
+  reduction: mean
+  weight: None

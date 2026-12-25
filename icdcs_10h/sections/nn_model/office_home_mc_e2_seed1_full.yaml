@@ -1,0 +1,11 @@
+nn_model:
+  name: sfl_mobilenetv2
+  part: full
+  cut_entry: E2
+  split_cut: E2
+  front_trainable: true
+  num_classes: 65
+  pretrained: true
+  weights: IMAGENET1K_V2
+  initialization_seed: 1
+  share_model: false

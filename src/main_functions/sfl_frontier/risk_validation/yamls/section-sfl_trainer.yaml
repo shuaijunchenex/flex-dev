@@ -1,0 +1,34 @@
+# Defaults of SflTrainerArgs; JobRunner sets trainer_type, seed, device, optimizer.lr, head and sample_weighting.
+sfl_trainer:
+  epochs: 30
+  batch_size: 64
+  eval_batch_size: 256
+  eval_every: 1
+  optimizer: {type: adamw, weight_decay: 1.0e-4}
+  record_per_sample: true
+  client_order: seeded
+  label_bytes: 1
+  sync_bytes_per_value: 2
+  amp: true
+
+# Per family: compressed raw images; uncompressed raw images (reference); split_lora (LoRA factors on a frozen front
+# and rear) and local_loss (front trained on an auxiliary head's loss) train like the trainable front
+sfl_trainer_families:
+  frozen_features: {augment: false, epochs: 60}
+  raw_images: {augment: true, epochs: 60}
+  reference_images: {augment: true, epochs: 60}
+  trainable_front: {augment: true, epochs: 30}
+  split_lora: {augment: true, epochs: 30}
+  local_loss: {augment: true, epochs: 30}
+
+sfl_trainer_smoke:
+  batch_size: 8
+  eval_batch_size: 32
+
+sfl_trainer_families_smoke:
+  frozen_features: {epochs: 2}
+  raw_images: {epochs: 2}
+  reference_images: {epochs: 2}
+  trainable_front: {epochs: 2}
+  split_lora: {epochs: 2}
+  local_loss: {epochs: 2}

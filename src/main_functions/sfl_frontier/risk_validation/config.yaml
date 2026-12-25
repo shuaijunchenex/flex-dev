@@ -1,0 +1,29 @@
+# SFL risk validation (estimator recovery, real-data check, frontier pilot, theory match, pretraining
+# overlap): see H:/chatgpt_output/sfl_measurement_angle_20261130/risk_validation_plan.md
+#
+# Run from this folder:  python main.py [config.yaml]
+# Smoke run:             set general.smoke: true (every "<section>_smoke" block overrides "<section>")
+# Replay one run:        set general.replay to a run's resolved.yaml
+
+# yaml files path
+yaml_section_path: "./yamls/"
+
+# yaml files
+yaml_section_files:
+  # <file name> : <name>, if name is empty use file name without extension
+  - "section-general.yaml" : general
+  - "section-dataset.yaml" : dataset
+  - "section-nn_model.yaml" : nn_model
+  - "section-sfl_trainer.yaml" : sfl_trainer
+  - "section-decomposition.yaml" : decomposition
+  - "section-validation.yaml" : validation
+
+#---------------------------------------
+# One combination per experiment
+#---------------------------------------
+yaml_combination:
+  estimator_recovery: [general, decomposition, validation]
+  real_data_check: [general, dataset, nn_model, sfl_trainer, decomposition, validation]
+  frontier_pilot: [general, dataset, nn_model, sfl_trainer, validation]
+  theory_match: [general, dataset, nn_model, sfl_trainer, decomposition, validation]
+  pretraining_overlap: [general, dataset, nn_model, sfl_trainer, decomposition, validation]

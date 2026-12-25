@@ -1,0 +1,14 @@
+data_loader:
+  name: cct20
+  root: ".dataset/cct20"
+  split: ""
+  test_split: cis_val
+  # Use official to retain training frames that share a sequence with evaluation.
+  sequence_policy: sequence_safe
+  include_empty: false
+  image_size: 224
+  batch_size: 64
+  shuffle: true
+  num_workers: 0
+  is_download: false
+  task_type: cv

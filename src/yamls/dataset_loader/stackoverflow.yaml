@@ -1,0 +1,14 @@
+data_loader:
+  name: stackoverflow
+  root: ".dataset/stackoverflow"
+  source_file: posts.csv
+  test_split: validation
+  is_download: false
+  task_type: nlp
+  max_tags: 500
+  train_fraction: 0.8
+  validation_fraction: 0.1
+  max_len: 256
+  batch_size: 64
+  shuffle: true
+  num_workers: 0

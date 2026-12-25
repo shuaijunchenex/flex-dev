@@ -1,0 +1,18 @@
+#-----------------------------
+# Llama-3.2-1B with LoRA for sequence classification (LoRA-FL)
+#-----------------------------
+nn_model:
+  name: llama3_2_1b_lora
+  pretrained_model: meta-llama/Llama-3.2-1B
+  num_classes: 2
+  pad_id: 128001              # Llama-3 has no pad token; eos <|end_of_text|> is used
+  torch_dtype: float32        # fits on a 32 GB GPU; enable AMP in the trainer for speed
+  gradient_checkpointing: false
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  merge_weights: false
+  freeze_base_model: true
+  train_classifier: true
+  share_model: false

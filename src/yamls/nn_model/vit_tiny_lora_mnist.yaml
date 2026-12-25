@@ -1,0 +1,18 @@
+#-----------------------------
+# ImageNet-21k pretrained ViT-Ti/16 with LoRA, MNIST / QMNIST / EMNIST (grayscale is repeated to RGB)
+# For FMNIST / KMNIST the loaders normalize with mean 0.5, std 0.5.
+#-----------------------------
+nn_model:
+  name: vit_tiny_lora
+  pretrained_model: WinKawaks/vit-tiny-patch16-224   # timm ViT-Ti/16 AugReg (IN-21k)
+  num_classes: 10
+  image_size: 112
+  input_mean: [0.1307]
+  input_std: [0.3081]
+  lora_r: 8
+  lora_alpha: 16
+  lora_target_modules: [query, value]
+  train_classifier: true
+  init_seed: 42
+  rank_ratio: 1
+  share_model: false

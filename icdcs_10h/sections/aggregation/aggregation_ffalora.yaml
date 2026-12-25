@@ -1,0 +1,3 @@
+aggregation:
+  method: ffalora
+  device: cpu
