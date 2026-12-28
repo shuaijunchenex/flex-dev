@@ -1,0 +1,7 @@
+nn_model:
+  name: mobilenet_v2
+  num_classes: 65
+  pretrained: true
+  weights: IMAGENET1K_V2
+  initialization_seed: 1
+  share_model: false

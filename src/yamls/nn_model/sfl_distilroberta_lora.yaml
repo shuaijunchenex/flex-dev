@@ -1,0 +1,9 @@
+nn_model:
+  name: sfl_distilroberta_lora
+  pretrained_model: distilroberta-base
+  num_classes: 5
+  init_seed: 42
+  split_cut: layer3
+  share_model: false
+  lora_r: 8
+  lora_alpha: 16

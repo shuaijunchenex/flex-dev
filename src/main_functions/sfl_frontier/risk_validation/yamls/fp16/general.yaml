@@ -1,0 +1,7 @@
+general:
+  study: single_job
+  experiments: [single_job]
+  output_root: ../../../../../chatgpt_output/flex_fp16_20261212
+  cache_root: ../../../../../chatgpt_output/flex_fp16_20261212/cache
+  device: ""
+  smoke: false

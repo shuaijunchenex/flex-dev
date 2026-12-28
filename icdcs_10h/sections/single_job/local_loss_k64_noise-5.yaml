@@ -1,0 +1,12 @@
+job:
+  dataset: office_home_mc64
+  family: local_loss
+  op: E2-fp16
+  compression:
+    cut: E2
+    aux_hidden: 0
+    method: none
+    value_dtype: fp16
+  condition: noise:5
+  seed: 1
+  lr: 0.001

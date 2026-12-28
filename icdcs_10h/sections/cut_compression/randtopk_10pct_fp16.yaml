@@ -1,0 +1,7 @@
+cut_compression:
+  method: rand_topk_eq7
+  ratio: 0.1
+  explore: 0.1
+  value_dtype: fp16
+  value_bits: 16
+  entropy_coding: false

@@ -1,0 +1,12 @@
+nn_model:
+  name: sfl_llama3_1_8b_lora
+  pretrained_model: meta-llama/Llama-3.1-8B
+  num_classes: 2
+  pad_id: 128001
+  init_seed: 42
+  split_cut: layer2           # client: embeddings + 2 of 32 decoder layers
+  torch_dtype: bfloat16
+  gradient_checkpointing: true
+  share_model: false
+  lora_r: 8
+  lora_alpha: 16

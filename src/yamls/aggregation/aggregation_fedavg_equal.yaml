@@ -1,0 +1,5 @@
+# Equal client votes and integer buffer casts for the SplitFed-V1 author control.
+aggregation:
+  method: fedavg_equal
+  device: cpu
+  is_wbab: false

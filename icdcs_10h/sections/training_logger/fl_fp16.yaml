@@ -1,0 +1,5 @@
+training_logger:
+  name: federated
+  path: ../../../chatgpt_output/icdcs_oh_10h_20261213/runs/
+  prefix: ''
+  save_weights: false

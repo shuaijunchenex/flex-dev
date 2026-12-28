@@ -1,0 +1,19 @@
+# 使用已存在的两轮合成数据记录，不启动训练。
+inputs:
+  - ../../../chatgpt_output/sfl_p6_20261213/fp16/runs/p6_smoke
+  - ../../../chatgpt_output/sfl_p7_20261213/runs/smoke
+dataset: synthetic_office
+clients: [2]
+conditions: [clean]
+seeds: [1]
+methods: [splitlora, local_loss, f, r]
+include_controls: true
+budgets_kib_per_sample: [0.5, 1, 2, 4, 8, 16, 32]
+targets:
+  clean: [0.3, 0.5]
+comparisons: [[splitlora, local_loss], [f, r]]
+theory:
+  n_train: 48
+  clients: [2]
+  num_classes: 3
+  image_size: 32

@@ -1,0 +1,10 @@
+# Confirm the rail with --probe. AGX and NX/Nano have different rail labels.
+label: jetson-orin
+device: cuda:0
+sensor: {name: orin, rail: VDD_IN}
+interval_s: 0.1
+max_gap_s: 0.5
+idle_s: 60
+max_drift_fraction: 0.10
+warmups: 0
+repeats: 1

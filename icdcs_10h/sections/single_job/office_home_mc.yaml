@@ -1,0 +1,17 @@
+datasets:
+  office_home_mc:
+    name: office_home
+    root: ../../../../.dataset/office_home
+    split: cell
+    split_seed: 0
+    limit: 12
+    clients: per_domain
+    size: 224
+    resize: 256
+    clients_per_domain: 1
+nn_model:
+  name: sfl_mobilenetv2
+  pretrained: true
+  weights: IMAGENET1K_V2
+  initialization_seed: 1
+  dropout: 0.2

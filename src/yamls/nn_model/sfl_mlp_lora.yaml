@@ -1,0 +1,10 @@
+nn_model:
+  name: sfl_mlp_lora
+  input_dim: 784
+  hidden_dim: 200
+  num_classes: 10
+  init_seed: 42
+  split_cut: fc1
+  share_model: false
+  lora_r: 8
+  lora_alpha: 16

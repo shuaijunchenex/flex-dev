@@ -1,0 +1,44 @@
+# 所有相对路径以本文件为准。使用 --input 可替换整组路径。
+inputs:
+  - ../../../chatgpt_output/sfl_fl_baseline/fp16/runs
+  - ../../../chatgpt_output/sfl_vision_20261212/fp16/runs/factory
+  - ../../../chatgpt_output/sfl_p6_20261213/fp16/runs/p6
+  - ../../../chatgpt_output/sfl_p7_20261213/runs/office_home_mc
+output: ../../../chatgpt_output/flex_audit_20261213/reports
+
+# 正式矩阵。未指定 seeds 时按场景内出现过的全部种子检查完整性。
+dataset: office_home
+clients: [4, 16, 64, 128]
+conditions: [clean, "noise:5"]
+seeds: [1, 2, 3]
+methods: [fedavg, fedit, ffa_lora, splitfed, randtopk, splitlora, local_loss, f, r]
+training_dtype: fp16
+learning_rates: [0.001]
+cuts: [E2]
+ratios: [0.1, 0.01]
+include_controls: false
+budgets_kib_per_sample: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+targets:
+  clean: [0.4, 0.5, 0.6]
+  "noise:5": [0.2, 0.3, 0.4]
+consecutive: 1
+bootstrap: 1000
+bootstrap_seed: 1
+comparisons:
+  - [randtopk, fedit]
+  - [randtopk, ffa_lora]
+  - [splitlora, fedit]
+  - [local_loss, splitfed]
+  - [f, r]
+
+# 独立于输入记录的理论矩阵。各次训练的账目校验使用该次实验的实际 YAML。
+theory:
+  n_train: 2080
+  num_classes: 65
+  image_size: 224
+  clients: [4, 16, 64, 128]
+  cuts: [E2]
+  ratios: [0.1, 0.01]
+  rank: 8
+  views: 1
+  local_epochs: 1

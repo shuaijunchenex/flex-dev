@@ -1,0 +1,12 @@
+data_loader:
+  name: amazon_wilds
+  root: ".dataset/amazon_v2.1"
+  split: ""
+  test_split: val
+  batch_size: 64
+  max_len: 256
+  shuffle: true
+  num_workers: 0
+  is_train: true
+  is_download: false
+  task_type: nlp

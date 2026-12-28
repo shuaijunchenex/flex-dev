@@ -1,0 +1,22 @@
+# Real Office-Home. K=4 clean, seed=1, lr=0.001, 60 rounds or server epochs.
+# Nine baselines with two rates for the same RandTopk method. Each YAML runs in a new process.
+label: office-home-k4-nvidia
+sensor: {name: nvml, devices: [0]}
+device: cuda:0
+interval_s: 0.1
+max_gap_s: 0.5
+idle_s: 60
+max_drift_fraction: 0.10
+warmups: 0
+repeats: 1
+experiments:
+  - ../../../icdcs_10h/experiment/001_fl_fedavg_k4_clean.yaml
+  - ../../../icdcs_10h/experiment/002_fl_fedit_k4_clean.yaml
+  - ../../../icdcs_10h/experiment/003_fl_ffa_lora_k4_clean.yaml
+  - ../../../src/test/sfl/vision/fp16/experiment/office_home_mc/v1_e2_clean_k4_lr0.001_seed1.yaml
+  - ../../../src/test/sfl/vision/fp16/experiment/office_home_mc/v1_randtopk_10pct_e2_clean_k4_lr0.001_seed1.yaml
+  - ../../../src/test/sfl/vision/fp16/experiment/office_home_mc/v1_randtopk_1pct_e2_clean_k4_lr0.001_seed1.yaml
+  - ../../../src/test/sfl/vision/fp16/experiment/p6/splitlora_v1_e2_clean_k4_lr0.001_seed1.yaml
+  - ../../../src/test/sfl/vision/fp16/experiment/p6/local_loss_v1_e2_clean_k4_lr0.001_seed1.yaml
+  - ../../../src/test/sfl/one_shot/experiment/office_home_mc/f_e2_fp16_clean_k4_lr0.001_seed1.yaml
+  - ../../../src/test/sfl/one_shot/experiment/office_home_mc/r_jpeg_q90_clean_k4_lr0.001_seed1.yaml

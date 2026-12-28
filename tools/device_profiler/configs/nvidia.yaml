@@ -1,0 +1,14 @@
+# Physical NVML index or a full GPU UUID. The worker uses one logical device.
+label: nvidia
+device: cuda:0
+sensor:
+  name: nvml
+  devices: [0]
+interval_s: 0.1
+max_gap_s: 0.5
+idle_s: 60
+max_drift_fraction: 0.10
+warmups: 0
+repeats: 1
+# Supply --experiment or --command at the CLI.
+experiments: []

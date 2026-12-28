@@ -1,0 +1,8 @@
+# Qwen2.5-3B tokenizer (same BPE vocabulary as Qwen2.5-0.5B)
+tokenizer:
+  type: bert                # handled by TokenizerBuilder -> HF AutoTokenizer
+  use_hf_tokenizer: true
+  pretrained: Qwen/Qwen2.5-3B
+  use_fast: true
+  return_type: tokens
+  max_len: 128

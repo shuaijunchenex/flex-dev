@@ -1,0 +1,18 @@
+#-----------------------------
+# Qwen2.5-3B with LoRA for sequence classification (LoRA-FL only; full FT does not fit 32 GB)
+#-----------------------------
+nn_model:
+  name: qwen2_5_3b_lora
+  pretrained_model: Qwen/Qwen2.5-3B
+  num_classes: 2
+  pad_id: 151643              # <|endoftext|>
+  torch_dtype: bfloat16
+  gradient_checkpointing: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  merge_weights: false
+  freeze_base_model: true
+  train_classifier: true
+  share_model: false

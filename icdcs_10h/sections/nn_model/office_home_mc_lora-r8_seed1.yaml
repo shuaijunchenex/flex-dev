@@ -1,0 +1,9 @@
+nn_model:
+  name: mobilenet_v2_lora
+  lora_rank_conv: 8
+  lora_alpha_conv: 8
+  num_classes: 65
+  pretrained: true
+  weights: IMAGENET1K_V2
+  initialization_seed: 1
+  share_model: false

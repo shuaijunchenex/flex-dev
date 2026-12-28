@@ -1,0 +1,8 @@
+nn_model:
+  name: sfl_mlp
+  input_dim: 784
+  hidden_dim: 200
+  num_classes: 10
+  init_seed: 42
+  split_cut: fc1
+  share_model: false

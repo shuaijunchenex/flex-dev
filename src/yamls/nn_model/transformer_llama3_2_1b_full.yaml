@@ -1,0 +1,11 @@
+#-----------------------------
+# Llama-3.2-1B, full-parameter fine-tuning (FL baseline)
+#-----------------------------
+nn_model:
+  name: llama3_2_1b
+  pretrained_model: meta-llama/Llama-3.2-1B
+  num_classes: 2
+  pad_id: 128001
+  torch_dtype: float32
+  gradient_checkpointing: true
+  share_model: false

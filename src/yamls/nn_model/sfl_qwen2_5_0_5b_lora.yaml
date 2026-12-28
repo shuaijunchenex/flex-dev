@@ -1,0 +1,11 @@
+nn_model:
+  name: sfl_qwen2_5_0_5b_lora
+  pretrained_model: Qwen/Qwen2.5-0.5B
+  num_classes: 2
+  pad_id: 151643
+  init_seed: 42
+  split_cut: layer2           # client: embeddings + 2 of 24 decoder layers
+  torch_dtype: float32
+  share_model: false
+  lora_r: 8
+  lora_alpha: 16
